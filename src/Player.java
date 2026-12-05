@@ -231,7 +231,7 @@ public class Player {
 	//May chance calculation method 
 	public void calculateFantasyPts() {
 		// Calculate fantasy points based on the player's stats
-		fantasyPts = (currPts * 1) + (currAssists * 1.5) + (currRebounds * 1.2) + (currSteals * 3) + (currBlocks * 2) - (turnovers * 1);
+		fantasyPts = (currPts * 1) + (currAssists * 1.5) + (currRebounds * 1.2) + (currSteals * 3) + (currBlocks * 3) - (turnovers * 1);
 	}
 
 	public void resetLatestStats() {

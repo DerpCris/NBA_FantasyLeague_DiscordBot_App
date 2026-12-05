@@ -5,8 +5,22 @@ public class Test {
 
         createDefaultTeam(player1);
         createDefaultTeam(player2); 
+        
+        player1.getTeam()[0].setCurrPts(25);
+        player1.getTeam()[0].setCurrBlocks(3);
+        player1.getTeam()[0].setCurrAssists(5);
+        player1.getTeam()[0].calculateFantasyPts();
+        player2.getTeam()[0].setCurrPts(25);
+        player2.getTeam()[0].setCurrBlocks(3);
+        player2.getTeam()[0].setCurrAssists(5);
+        player2.getTeam()[0].calculateFantasyPts();
 
-        testRandomBoxScore(player1, player2);
+        player1.calculateLatestFantasyPts();
+        player2.calculateLatestFantasyPts();
+
+        System.out.printf("Player 1 Latest Fantasy Points: %.2f\n", player1.getLatestFantasyPts());
+        System.out.printf("Player 2 Latest Fantasy Points: %.2f\n", player2.getLatestFantasyPts());
+        //testRandomBoxScore(player1, player2);
     }
 
     public static void displayPlayerStats(Player player) {
@@ -66,6 +80,7 @@ public class Test {
             team1[i].setCurrAssists((int) (Math.random() * 10));
             team1[i].setCurrRebounds((int) (Math.random() * 15));
             team1[i].setCurrSteals((int) (Math.random() * 5));
+            team1[i].setCurrBlocks((int) (Math.random() * 5));
             team1[i].setOffReb((int) (Math.random() * 5));
             team1[i].setDefReb((int) (Math.random() * 10));
             team1[i].setTurnovers((int) (Math.random() * 5));
@@ -89,6 +104,7 @@ public class Test {
             team2[i].setCurrAssists((int) (Math.random() * 10));
             team2[i].setCurrRebounds((int) (Math.random() * 15));
             team2[i].setCurrSteals((int) (Math.random() * 5));
+            team2[i].setCurrBlocks((int) (Math.random() * 5));
             team2[i].setOffReb((int) (Math.random() * 5));
             team2[i].setDefReb((int) (Math.random() * 10));
             team2[i].setTurnovers((int) (Math.random() * 5));
